@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structure Evaluator UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>STRUCTURE <span class="highlight">EVALUATOR</span></h1>
+            <p>Upload a project ZIP to analyze its architecture and structure using ML classification.</p>
+        </header>
+
+        <main id="upload-section" class="glass-panel">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 4L12 16M12 4L8 8M12 4L16 8M4 17L4 19C4 20.1046 4.89543 21 6 21L18 21C19.1046 21 20 20.1046 20 19L20 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Drag & Drop project ZIP here</h3>
+                    <p>or click to browse files</p>
+                    <input type="file" id="file-input" accept=".zip" hidden>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing Project Architecture...</p>
+                <div class="loading-subtitle">Extracting files and generating metrics</div>
+            </div>
+        </main>
+
+        <main id="results-section" class="hidden">
+            <div class="glass-panel header-panel">
+                <div class="verdict-banner">
+                    <h2 id="project-name">Project Name</h2>
+                    <div id="ml-verdict" class="verdict badge">Scanning...</div>
+                    <p id="verdict-desc" class="verdict-desc"></p>
+                </div>
+                <div class="score-display">
+                    <p class="score-label">Overall Score</p>
+                    <div class="circular-score">
+                        <div class="inner-circle"><span id="overall-score">--</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Metrics Panel -->
+                <div class="glass-panel dashboard-card">
+                    <h3>Key Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric" title="Total number of code and configuration files."><span class="label">Files ⓘ</span><span class="val" id="m-files">0</span></div>
+                        <div class="metric" title="Total Lines of Code across the entire project."><span class="label">Loc ⓘ</span><span class="val" id="m-loc">0</span></div>
+                        <div class="metric" title="Average lines of code per file. Too high means bloated files."><span class="label">Avg Lines ⓘ</span><span class="val" id="m-avg-loc">0</span></div>
+                        <div class="metric" title="How deep your folders go. High depth makes code hard to find."><span class="label">Depth ⓘ</span><span class="val" id="m-depth">0</span></div>
+                        <div class="metric" title="Number of folders. Helps group related code."><span class="label">Folders ⓘ</span><span class="val" id="m-folders">0</span></div>
+                        <div class="metric" title="Total functions defined. Shows how well logic is separated."><span class="label">Functions ⓘ</span><span class="val" id="m-functions">0</span></div>
+                    </div>
+                </div>
+
+                <!-- ML Confidence -->
+                <div class="glass-panel dashboard-card">
+                    <h3>ML Confidence</h3>
+                    <div id="ml-confidence-bars" class="confidence-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Dimension Scores -->
+                <div class="glass-panel dashboard-card full-width">
+                    <h3>Structural Breakdown & Recommendations</h3>
+                    <div class="dimensions-container">
+                        <!-- Dimensions -->
+                        <div class="dimension">
+                            <div class="dim-header"><span>Structure</span><span id="s-structure" class="dim-val">--/100</span></div>
+                            <div class="progress-bar"><div id="p-structure" class="progress"></div></div>
+                            <div class="tip-wrapper"><p id="t-structure" class="tip">-</p></div>
+                        </div>
+                        <div class="dimension">
+                            <div class="dim-header"><span>Complexity</span><span id="s-complexity" class="dim-val">--/100</span></div>
+                            <div class="progress-bar"><div id="p-complexity" class="progress"></div></div>
+                            <div class="tip-wrapper"><p id="t-complexity" class="tip">-</p></div>
+                        </div>
+                        <div class="dimension">
+                            <div class="dim-header"><span>Modularity</span><span id="s-modularity" class="dim-val">--/100</span></div>
+                            <div class="progress-bar"><div id="p-modularity" class="progress"></div></div>
+                            <div class="tip-wrapper"><p id="t-modularity" class="tip">-</p></div>
+                        </div>
+                        <div class="dimension">
+                            <div class="dim-header"><span>Separation</span><span id="s-separation" class="dim-val">--/100</span></div>
+                            <div class="progress-bar"><div id="p-separation" class="progress"></div></div>
+                            <div class="tip-wrapper"><p id="t-separation" class="tip">-</p></div>
+                        </div>
+                        <div class="dimension">
+                            <div class="dim-header"><span>Consistency</span><span id="s-consistency" class="dim-val">--/100</span></div>
+                            <div class="progress-bar"><div id="p-consistency" class="progress"></div></div>
+                            <div class="tip-wrapper"><p id="t-consistency" class="tip">-</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-reset" class="btn">Analyze Another Project</button>
+        </main>
+    </div>
+
+    <script src="../static/app.js"></script>
+</body>
+</html>
