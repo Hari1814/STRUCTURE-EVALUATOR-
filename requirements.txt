@@ -1,0 +1,12 @@
+# Web UI (app.py)
+Flask>=3.0
+Werkzeug>=3.0
+
+# ML pipeline & scoring
+scikit-learn>=1.3
+pandas>=2.0
+numpy>=1.24
+
+# Training visualizations (train_model.py)
+matplotlib>=3.7
+seaborn>=0.12
