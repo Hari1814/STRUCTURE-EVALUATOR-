@@ -176,22 +176,7 @@ structure-evaluator/
 
 ## Dataset
 
-149 real open-source projects, manually labeled into three architectural categories. Projects span Python, JavaScript, TypeScript, and React at varying complexity levels. The label spreadsheet (`dataset_v1.xlsx`) is used by `clone_projects.py` to fetch repos for training — **do not commit cloned repo folders**; they are listed in `.gitignore`.
-
----
-
-## Before you push to GitHub
-
-Use this checklist so the repo looks professional and stays lightweight:
-
-- [ ] **Remove local clutter** — delete `Antigravity.exe`, `*.zip`, `*.docx`, `*.pdf`, and coursework files not part of this tool
-- [ ] **Remove demo/training folders** — the ~50 “50 Projects in 50 Days” HTML demo folders and cloned training repos should stay local only (see `.gitignore`)
-- [ ] **Update `LICENSE`** — replace Brad Traversy’s copyright with your name/year if this is your original work
-- [ ] **Delete `README1.md`** — it belongs to a different course repo
-- [ ] **Run `python train_model.py`** and decide whether to attach `best_model.pkl` as a [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github) asset so users can skip training
-- [ ] **Add `dataset_v1.xlsx`** if you are allowed to share it, or document how to obtain/build labels
-- [ ] **Add a screenshot** of the web UI to the README (optional but recommended for portfolios)
-- [ ] **Rename the repo** on GitHub to something clean, e.g. `structure-evaluator` (folder name has a typo: “EVAUATOR”)
+149 real open-source projects, manually labeled into three architectural categories. Projects span Python, JavaScript, TypeScript, and React at varying complexity levels. The label spreadsheet (`dataset_v1.xlsx`) is used by `clone_projects.py` to fetch repos for training.
 
 ---
 
